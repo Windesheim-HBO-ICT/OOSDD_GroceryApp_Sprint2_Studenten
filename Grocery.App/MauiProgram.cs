@@ -41,6 +41,12 @@ namespace Grocery.App
             builder.Services.AddTransient<ProductView>().AddTransient<ProductViewModel>();
             builder.Services.AddTransient<ChangeColorView>().AddTransient<ChangeColorViewModel>();
             //builder.Services.AddTransient<LoginView>().AddTransient<LoginViewModel>();
+
+            builder.Services.AddSingleton<GlobalViewModel>();
+            builder.Services.AddSingleton<IAuthService, AuthService>();
+            builder.Services.AddSingleton<IClientService, ClientService>(); // zorg dat ClientService ook geregistreerd is
+            builder.Services.AddSingleton<LoginViewModel>();
+            builder.Services.AddSingleton<LoginView>();
             return builder.Build();
         }
     }

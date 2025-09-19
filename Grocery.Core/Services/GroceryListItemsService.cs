@@ -9,6 +9,20 @@ namespace Grocery.Core.Services
         private readonly IGroceryListItemsRepository _groceriesRepository;
         private readonly IProductRepository _productRepository;
 
+        public void AddProduct(Product product)
+        {
+            if (GetAll().Any(g => g.ProductId == product.Id))
+                return;
+
+            var newItem = new GroceryListItem
+            {
+                ProductId = product.Id,
+                Quantity = 1
+            };
+
+            Add(newItem);
+        }
+
         public GroceryListItemsService(IGroceryListItemsRepository groceriesRepository, IProductRepository productRepository)
         {
             _groceriesRepository = groceriesRepository;

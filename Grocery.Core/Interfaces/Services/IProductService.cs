@@ -1,4 +1,5 @@
 ﻿using Grocery.Core.Models;
+using System.Collections.Generic;
 
 namespace Grocery.Core.Interfaces.Services
 {
@@ -13,5 +14,7 @@ namespace Grocery.Core.Interfaces.Services
         public Product? Get(int id);
 
         public Product? Update(Product item);
+
+        public List<Product> GetAvailableProducts(List<GroceryListItem> groceryListItems);
     }
 }

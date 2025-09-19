@@ -37,5 +37,16 @@ namespace Grocery.Core.Services
         {
             return _productRepository.Update(item);
         }
+
+        public List<Product> GetAvailableProducts(List<GroceryListItem> groceryListItems)
+        {
+            var allProducts = _productRepository.GetAll();
+
+            var availableProducts = allProducts
+                .Where(p => p.Stock > 0 && !groceryListItems.Any(g => g.ProductId == p.Id))
+                .ToList();
+
+            return availableProducts;
+        }
     }
 }
