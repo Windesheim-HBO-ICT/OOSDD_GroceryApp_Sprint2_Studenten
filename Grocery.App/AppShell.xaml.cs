@@ -4,7 +4,7 @@ namespace Grocery.App
 {
     public partial class AppShell : Shell
     {
-        public AppShell()
+        public AppShell() //werkt
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(GroceryListItemsView), typeof(GroceryListItemsView));
