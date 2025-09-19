@@ -19,12 +19,26 @@ namespace Grocery.Core.Data.Repositories
 
         public Client? Get(string email)
         {
-            return clientList[0];
+            foreach (Client c in clientList)
+            {
+                if (c.EmailAddress == email)
+                {
+                    return c;
+                }
+            }
+            return null;
         }
 
         public Client? Get(int id)
         {
-            return clientList[0];
+            foreach (Client c in clientList)
+            {
+                if (c.Id == id)
+                {
+                    return c;
+                }
+            }
+            return null;
         }
 
         public List<Client> GetAll()
